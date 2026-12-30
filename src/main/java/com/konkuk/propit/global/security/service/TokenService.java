@@ -31,9 +31,8 @@ public class TokenService {
 
     public TokenResponse refreshToken(String refreshToken) {
 
-        jwtTokenProvider.validateToken(refreshToken);
 
-        Long userId = jwtTokenProvider.getUserId(refreshToken);
+        Long userId = jwtTokenProvider.getUserIdFromRefreshToken(refreshToken);
 
         String savedRefreshToken = redisRepository.get(REFRESH_PREFIX + userId);
 
@@ -45,16 +44,7 @@ public class TokenService {
             throw new BaseException(ErrorCode.REFRESH_TOKEN_MISMATCH);
         }
 
-        String newAccessToken = jwtTokenProvider.createAccessToken(userId);
-        String newRefreshToken = jwtTokenProvider.createRefreshToken(userId);
-
-        redisRepository.save(
-                REFRESH_PREFIX + userId,
-                newRefreshToken,
-                jwtTokenProvider.getRefreshExpire()
-        );
-
-        return new TokenResponse(newAccessToken, newRefreshToken);
+        return generateToken(userId);
     }
 
     public void logout(Long userId) {
