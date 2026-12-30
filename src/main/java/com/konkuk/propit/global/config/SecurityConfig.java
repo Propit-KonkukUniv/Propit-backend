@@ -33,6 +33,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(org.springframework.web.cors.CorsUtils::isPreFlightRequest).permitAll()
+                        .requestMatchers("/users/logout").authenticated()
                         .requestMatchers("/users/**").permitAll()
                         .anyRequest().authenticated()
                 )

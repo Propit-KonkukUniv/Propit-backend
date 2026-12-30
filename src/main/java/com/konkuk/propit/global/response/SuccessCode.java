@@ -17,6 +17,7 @@ public enum SuccessCode {
     //User
     USER_SIGNUP_SUCCESS(HttpStatus.CREATED.value(), "회원가입에 성공했습니다."),
     USER_LOGIN_SUCCESS(HttpStatus.OK.value(), "로그인에 성공했습니다."),
+    USER_LOGOUT_SUCCESS(HttpStatus.OK.value(), "로그아웃에 성공했습니다."),
 
     //Report
     OVERVIEW_REPORT_SUCCESS(HttpStatus.OK.value(), "ai 누적 리포트 조회에 성공했습니다."),

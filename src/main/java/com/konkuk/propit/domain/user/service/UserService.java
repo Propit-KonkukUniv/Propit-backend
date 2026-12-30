@@ -61,4 +61,8 @@ public class UserService {
         return UserLoginResponse.of(user.getId(), token);
     }
 
+    public void logout(Long userId) {
+        tokenService.logout(userId);
+    }
+
 }
