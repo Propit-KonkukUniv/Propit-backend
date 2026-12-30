@@ -42,7 +42,7 @@ class LogoutTest {
     @Test
     void 토큰_없이는_로그아웃할_수_없다() throws Exception {
         mockMvc.perform(post("/users/logout"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
 
         then(redisRepository).should(never()).delete(any());
     }

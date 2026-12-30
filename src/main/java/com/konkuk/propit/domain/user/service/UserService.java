@@ -1,5 +1,6 @@
 package com.konkuk.propit.domain.user.service;
 
+import com.konkuk.propit.domain.user.dto.request.TokenRefreshRequest;
 import com.konkuk.propit.domain.user.dto.request.UserLoginRequest;
 import com.konkuk.propit.domain.user.dto.request.UserSignupRequest;
 import com.konkuk.propit.domain.user.dto.response.UserLoginResponse;
@@ -59,6 +60,10 @@ public class UserService {
         TokenResponse token = tokenService.generateToken(user.getId());
 
         return UserLoginResponse.of(user.getId(), token);
+    }
+
+    public TokenResponse refresh(TokenRefreshRequest request) {
+        return tokenService.refreshToken(request.refreshToken());
     }
 
     public void logout(Long userId) {

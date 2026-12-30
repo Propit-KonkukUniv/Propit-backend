@@ -1,7 +1,9 @@
 package com.konkuk.propit.global.config;
 
+import com.konkuk.propit.global.security.jwt.JwtAuthenticationEntryPoint;
 import com.konkuk.propit.global.security.jwt.JwtAuthenticationFilter;
 import com.konkuk.propit.global.security.jwt.JwtTokenProvider;
+import jakarta.servlet.DispatcherType;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -22,6 +24,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     private final JwtTokenProvider jwtTokenProvider;
+    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -31,7 +34,12 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                )
                 .authorizeHttpRequests(auth -> auth
+                        // 오류 응답을 만드는 내부 이동까지 막으면 원래 상태 코드가 401로 바뀐다
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(org.springframework.web.cors.CorsUtils::isPreFlightRequest).permitAll()
                         .requestMatchers("/users/logout").authenticated()
                         .requestMatchers("/users/**").permitAll()
