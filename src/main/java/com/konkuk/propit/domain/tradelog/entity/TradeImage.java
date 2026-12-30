@@ -23,7 +23,8 @@ public class TradeImage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    // 이름을 적지 않으면 s3key로 바뀌어 마이그레이션의 s3_key와 어긋난다
+    @Column(name = "s3_key", nullable = false)
     private String s3Key;
 
     @ManyToOne(fetch = FetchType.LAZY)
