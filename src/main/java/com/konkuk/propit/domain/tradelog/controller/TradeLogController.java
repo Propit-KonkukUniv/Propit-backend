@@ -1,7 +1,6 @@
 package com.konkuk.propit.domain.tradelog.controller;
 
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
-import com.konkuk.propit.domain.tradelog.dto.request.UpdateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.dto.response.OcrResult;
 import com.konkuk.propit.domain.tradelog.dto.response.TradeLogDetailResponse;
 import com.konkuk.propit.domain.tradelog.dto.response.TradeLogSummaryResponse;
@@ -16,6 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 import static com.konkuk.propit.global.response.SuccessCode.*;
@@ -40,7 +40,7 @@ public class TradeLogController {
     @PostMapping()
     public ResponseEntity<ApiResponse<Void>> createTradeLog(
             @AuthenticationPrincipal CustomUserDetails userDetails,
-            @RequestBody CreateTradeLogRequest request
+            @Valid @RequestBody TradeLogRequest request
     ) {
 
         tradeLogService.createTradeLog(userDetails, request);
@@ -54,7 +54,7 @@ public class TradeLogController {
     public ResponseEntity<ApiResponse<Void>> updateTradeLog(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @PathVariable Long tradeLogId,
-            @RequestBody UpdateTradeLogRequest request
+            @Valid @RequestBody TradeLogRequest request
     ) {
 
         tradeLogService.updateTradeLog(userDetails, tradeLogId, request);

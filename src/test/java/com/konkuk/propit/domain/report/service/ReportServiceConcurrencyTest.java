@@ -13,7 +13,7 @@ import com.konkuk.propit.domain.report.dto.response.DailyReportResponse;
 import com.konkuk.propit.domain.report.dto.response.OverviewReportResponse;
 import com.konkuk.propit.domain.report.repository.DailyReportCacheRepository;
 import com.konkuk.propit.domain.report.repository.OverviewReportCacheRepository;
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.repository.TradeLogRepository;
 import com.konkuk.propit.domain.tradelog.service.TradeLogService;
 import com.konkuk.propit.domain.user.entity.User;
@@ -255,7 +255,7 @@ class ReportServiceConcurrencyTest {
     }
 
     private void createTradeLog(Long userId) {
-        tradeLogService.createTradeLog(new CustomUserDetails(userId), new CreateTradeLogRequest(
+        tradeLogService.createTradeLog(new CustomUserDetails(userId), new TradeLogRequest(
                 DATE, "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, List.of(EMOTION), null
         ));
     }

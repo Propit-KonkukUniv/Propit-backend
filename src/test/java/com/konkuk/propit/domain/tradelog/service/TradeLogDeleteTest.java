@@ -2,7 +2,7 @@ package com.konkuk.propit.domain.tradelog.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.repository.TradeImageRepository;
 import com.konkuk.propit.domain.tradelog.repository.TradeLogRepository;
 import com.konkuk.propit.domain.user.entity.User;
@@ -39,7 +39,7 @@ class TradeLogDeleteTest {
                 .password("password")
                 .nickname("user")
                 .build()).getId());
-        tradeLogService.createTradeLog(userDetails, new CreateTradeLogRequest(
+        tradeLogService.createTradeLog(userDetails, new TradeLogRequest(
                 LocalDate.now(), "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, null, List.of("trade/1/a.png")
         ));
         assertThat(tradeImageRepository.count()).isEqualTo(1);

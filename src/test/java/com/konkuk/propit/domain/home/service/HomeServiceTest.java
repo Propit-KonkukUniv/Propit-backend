@@ -12,7 +12,7 @@ import com.konkuk.propit.domain.home.dto.HomeResponse;
 import com.konkuk.propit.domain.report.dto.response.DailyReportResponse;
 import com.konkuk.propit.domain.report.dto.response.OverviewReportResponse;
 import com.konkuk.propit.domain.report.service.ReportService;
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.repository.TradeLogRepository;
 import com.konkuk.propit.domain.tradelog.service.TradeLogService;
 import com.konkuk.propit.domain.user.entity.User;
@@ -121,7 +121,7 @@ class HomeServiceTest {
     }
 
     private void createTradeLog(LocalDate sellDate, List<String> emotionTags) {
-        tradeLogService.createTradeLog(userDetails, new CreateTradeLogRequest(
+        tradeLogService.createTradeLog(userDetails, new TradeLogRequest(
                 sellDate, "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, emotionTags, null
         ));
     }

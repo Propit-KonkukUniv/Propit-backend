@@ -4,8 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.konkuk.propit.domain.emotion.entity.Emotion;
 import com.konkuk.propit.domain.emotion.service.EmotionService;
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
-import com.konkuk.propit.domain.tradelog.dto.request.UpdateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.dto.response.OcrResult;
 import com.konkuk.propit.domain.tradelog.dto.response.TradeLogDetailResponse;
 import com.konkuk.propit.domain.tradelog.dto.response.TradeLogSummaryResponse;
@@ -157,7 +156,7 @@ public class TradeLogService {
     // CRUD
     // ════════════════════════════════════════════════════════════════════════
 
-    public void createTradeLog(CustomUserDetails userDetails, CreateTradeLogRequest request) {
+    public void createTradeLog(CustomUserDetails userDetails, TradeLogRequest request) {
 
         User user = userRepository.findById(userDetails.getUserId())
                 .orElseThrow(() -> new BaseException(ErrorCode.USER_NOT_FOUND));
@@ -195,7 +194,7 @@ public class TradeLogService {
         tradeLogRepository.save(tradeLog);
     }
 
-    public void updateTradeLog(CustomUserDetails userDetails, Long tradeLogId, UpdateTradeLogRequest request) {
+    public void updateTradeLog(CustomUserDetails userDetails, Long tradeLogId, TradeLogRequest request) {
 
         TradeLog tradeLog = tradeLogRepository.findByIdAndUserId(
                 tradeLogId, userDetails.getUserId()

@@ -14,10 +14,14 @@ public record ApiResponse<T>(
     }
 
     public static ApiResponse<?> error(ErrorCode errorCode) {
+        return error(errorCode, errorCode.getMessage());
+    }
+
+    public static ApiResponse<?> error(ErrorCode errorCode, String message) {
         return new ApiResponse<>(
                 false,
                 errorCode.getStatus().value(),
-                errorCode.getMessage(),
+                message,
                 null
         );
     }
