@@ -9,7 +9,10 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
 
-public record UpdateTradeLogRequest(
+/**
+ * 매매 기록 생성(POST)과 수정(PUT)에 함께 쓴다. 수정도 전체 값을 받아 덮어쓰므로 규칙이 같다.
+ */
+public record TradeLogRequest(
         @NotNull(message = "매도일을 입력해 주세요.")
         @PastOrPresent(message = "매도일은 오늘 이후로 입력할 수 없습니다.")
         LocalDate sellDate,
@@ -41,6 +44,9 @@ public record UpdateTradeLogRequest(
         @Size(max = 5000, message = "매매 이유는 5000자까지 입력할 수 있습니다.")
         String reason,
 
-        List<String> emotionTags
+        List<String> emotionTags,
+
+        // 아직 생성할 때만 저장한다. 수정에서는 무시한다.
+        List<String> s3Keys
 ) {
 }

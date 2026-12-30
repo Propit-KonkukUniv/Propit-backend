@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.konkuk.propit.domain.emotion.entity.Emotion;
 import com.konkuk.propit.domain.emotion.repository.EmotionRepository;
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.entity.TradeLog;
 import com.konkuk.propit.domain.tradelog.service.TradeLogService;
 import com.konkuk.propit.domain.user.entity.User;
@@ -86,7 +86,7 @@ class TradeLogRepositoryTest {
     }
 
     private void createTradeLog(LocalDate sellDate, List<String> emotionTags) {
-        tradeLogService.createTradeLog(new CustomUserDetails(user.getId()), new CreateTradeLogRequest(
+        tradeLogService.createTradeLog(new CustomUserDetails(user.getId()), new TradeLogRequest(
                 sellDate, "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, emotionTags, null
         ));
     }

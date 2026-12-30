@@ -5,8 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.konkuk.propit.domain.emotion.entity.Emotion;
 import com.konkuk.propit.domain.emotion.repository.EmotionRepository;
-import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
-import com.konkuk.propit.domain.tradelog.dto.request.UpdateTradeLogRequest;
+import com.konkuk.propit.domain.tradelog.dto.request.TradeLogRequest;
 import com.konkuk.propit.domain.tradelog.repository.TradeLogRepository;
 import com.konkuk.propit.domain.tradelog.service.TradeLogService;
 import com.konkuk.propit.domain.user.entity.User;
@@ -87,8 +86,8 @@ class EmotionTagTest {
         create(userDetails, List.of("확신"));
         Long tradeLogId = tradeLogService.getTradeLogs(userDetails).get(0).tradeLogId();
 
-        tradeLogService.updateTradeLog(userDetails, tradeLogId, new UpdateTradeLogRequest(
-                LocalDate.now(), "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, List.of("후회")
+        tradeLogService.updateTradeLog(userDetails, tradeLogId, new TradeLogRequest(
+                LocalDate.now(), "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, List.of("후회"), null
         ));
 
         assertThat(savedTags(userDetails)).containsExactly("후회");
@@ -147,7 +146,7 @@ class EmotionTagTest {
     }
 
     private void create(CustomUserDetails user, List<String> tags) {
-        tradeLogService.createTradeLog(user, new CreateTradeLogRequest(
+        tradeLogService.createTradeLog(user, new TradeLogRequest(
                 LocalDate.now(), "삼성전자", "반도체", 70000L, 77000L, 10, 3, null, tags, null
         ));
     }
