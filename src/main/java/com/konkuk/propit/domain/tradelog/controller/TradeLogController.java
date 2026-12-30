@@ -16,6 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 import static com.konkuk.propit.global.response.SuccessCode.*;
@@ -40,7 +41,7 @@ public class TradeLogController {
     @PostMapping()
     public ResponseEntity<ApiResponse<Void>> createTradeLog(
             @AuthenticationPrincipal CustomUserDetails userDetails,
-            @RequestBody CreateTradeLogRequest request
+            @Valid @RequestBody CreateTradeLogRequest request
     ) {
 
         tradeLogService.createTradeLog(userDetails, request);
@@ -54,7 +55,7 @@ public class TradeLogController {
     public ResponseEntity<ApiResponse<Void>> updateTradeLog(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @PathVariable Long tradeLogId,
-            @RequestBody UpdateTradeLogRequest request
+            @Valid @RequestBody UpdateTradeLogRequest request
     ) {
 
         tradeLogService.updateTradeLog(userDetails, tradeLogId, request);
