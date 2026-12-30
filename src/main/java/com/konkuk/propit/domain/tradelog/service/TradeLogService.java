@@ -3,7 +3,7 @@ package com.konkuk.propit.domain.tradelog.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.konkuk.propit.domain.emotion.entity.Emotion;
-import com.konkuk.propit.domain.emotion.repository.EmotionRepository;
+import com.konkuk.propit.domain.emotion.service.EmotionService;
 import com.konkuk.propit.domain.tradelog.dto.request.CreateTradeLogRequest;
 import com.konkuk.propit.domain.tradelog.dto.request.UpdateTradeLogRequest;
 import com.konkuk.propit.domain.tradelog.dto.response.OcrResult;
@@ -41,7 +41,7 @@ import java.util.List;
 public class TradeLogService {
 
     private final TradeLogRepository tradeLogRepository;
-    private final EmotionRepository emotionRepository;
+    private final EmotionService emotionService;
     private final UserRepository userRepository;
     private final S3Uploader s3Uploader;
     private final OpenAiService openAiService;
@@ -180,18 +180,10 @@ public class TradeLogService {
 
         tradeLog.calculateProfit();
 
-        if (request.emotionTags() != null) {
-            for (String tag : request.emotionTags()) {
-                Emotion emotion = emotionRepository.findByName(tag)
-                        .orElseThrow(() -> new BaseException(ErrorCode.EMOTION_NOT_FOUND));
-
-                TradeEmotion tradeEmotion = TradeEmotion.builder()
-                        .tradeLog(tradeLog)
-                        .emotion(emotion)
-                        .build();
-
-                tradeLog.getTradeEmotions().add(tradeEmotion);
-            }
+        for (Emotion emotion : emotionService.findOrCreateAll(request.emotionTags())) {
+            tradeLog.getTradeEmotions().add(
+                    TradeEmotion.builder().tradeLog(tradeLog).emotion(emotion).build()
+            );
         }
 
         if (request.s3Keys() != null) {
@@ -225,14 +217,10 @@ public class TradeLogService {
         tradeLog.calculateProfit();
         tradeLog.getTradeEmotions().clear();
 
-        if (request.emotionTags() != null) {
-            for (String tag : request.emotionTags()) {
-                Emotion emotion = emotionRepository.findByName(tag)
-                        .orElseThrow(() -> new BaseException(ErrorCode.EMOTION_NOT_FOUND));
-                tradeLog.getTradeEmotions().add(
-                        TradeEmotion.builder().tradeLog(tradeLog).emotion(emotion).build()
-                );
-            }
+        for (Emotion emotion : emotionService.findOrCreateAll(request.emotionTags())) {
+            tradeLog.getTradeEmotions().add(
+                    TradeEmotion.builder().tradeLog(tradeLog).emotion(emotion).build()
+            );
         }
     }
 
