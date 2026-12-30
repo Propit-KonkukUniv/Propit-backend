@@ -48,7 +48,6 @@ class InputValidationTest {
             "quantity, -5, 수량은 0보다 커야 합니다.",
             "quantity, 0, 수량은 0보다 커야 합니다.",
             "buyPrice, 0, 매수가는 0보다 커야 합니다.",
-            "sellPrice, 99999999999, 매도가가 너무 큽니다.",
             "holdingDays, -1, 매수일은 매도일보다 늦을 수 없습니다.",
             "sellDate, 2999-01-01, 매도일은 오늘 이후로 입력할 수 없습니다.",
             "stockName, ' ', 종목명을 입력해 주세요.",

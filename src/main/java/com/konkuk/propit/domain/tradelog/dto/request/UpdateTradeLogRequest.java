@@ -1,9 +1,5 @@
 package com.konkuk.propit.domain.tradelog.dto.request;
 
-import static com.konkuk.propit.domain.tradelog.dto.request.TradeLogLimits.MAX_PRICE;
-import static com.konkuk.propit.domain.tradelog.dto.request.TradeLogLimits.MAX_QUANTITY;
-
-import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
@@ -28,17 +24,14 @@ public record UpdateTradeLogRequest(
 
         @NotNull(message = "매수가를 입력해 주세요.")
         @Positive(message = "매수가는 0보다 커야 합니다.")
-        @Max(value = MAX_PRICE, message = "매수가가 너무 큽니다.")
         Long buyPrice,
 
         @NotNull(message = "매도가를 입력해 주세요.")
         @Positive(message = "매도가는 0보다 커야 합니다.")
-        @Max(value = MAX_PRICE, message = "매도가가 너무 큽니다.")
         Long sellPrice,
 
         @NotNull(message = "수량을 입력해 주세요.")
         @Positive(message = "수량은 0보다 커야 합니다.")
-        @Max(value = MAX_QUANTITY, message = "수량이 너무 큽니다.")
         Integer quantity,
 
         @NotNull(message = "보유 기간을 입력해 주세요.")
